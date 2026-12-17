@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminRegister() {
   const router = useRouter();
@@ -30,12 +31,7 @@ export default function AdminRegister() {
       setLoading(true);
       setMessage("");
 
-      const API_URL = process.env.NEXT_PUBLIC_API_URL;
-      if (!API_URL) {
-        throw new Error("API URL is not configured");
-      }
-
-      const res = await fetch(`${API_URL}/admin/register`, {
+      const res = await fetch(apiUrl("admin/register"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { apiUrl } from "@/lib/api";
 
 interface Patient {
   _id: string;
@@ -15,7 +16,6 @@ type ApprovalAction = "approve" | "reject";
 type SortField = "name" | "status";
 type SortDirection = "asc" | "desc";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
 const STATUS_ORDER = { Pending: 0, Approved: 1, Rejected: 2 };
 
 function getStatus(patient: Patient) {
@@ -36,16 +36,12 @@ export default function AdminPatientApproval() {
   useEffect(() => {
     const fetchPatients = async () => {
       try {
-        if (!API_URL) {
-          throw new Error("API URL is not configured");
-        }
-
         const token = sessionStorage.getItem("token");
         if (!token) {
           throw new Error("Please log in as an admin");
         }
 
-        const response = await fetch(`${API_URL}/admin/patients`, {
+        const response = await fetch(apiUrl("admin/patients"), {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await response.json();
@@ -69,10 +65,6 @@ export default function AdminPatientApproval() {
 
   const updatePatient = async (id: string, action: ApprovalAction) => {
     try {
-      if (!API_URL) {
-        throw new Error("API URL is not configured");
-      }
-
       const token = sessionStorage.getItem("token");
       if (!token) {
         throw new Error("Please log in as an admin");
@@ -82,7 +74,7 @@ export default function AdminPatientApproval() {
       setMessage("");
 
       const response = await fetch(
-        `${API_URL}/admin/patients/${id}/${action}`,
+        apiUrl(`admin/patients/${id}/${action}`),
         {
           method: "PATCH",
           headers: { Authorization: `Bearer ${token}` },

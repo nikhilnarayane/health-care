@@ -2,8 +2,7 @@
 "use client";
 
 import { useState } from "react";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
+import { apiUrl } from "@/lib/api";
 
 type Patient = {
   _id: string;
@@ -52,7 +51,7 @@ export default function DoctorDashboard() {
 
     try {
       const response = await fetch(
-        `${API}/patient-history/search?search=${encodeURIComponent(search)}`,
+        apiUrl(`patient-history/search?search=${encodeURIComponent(search)}`),
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -87,7 +86,7 @@ export default function DoctorDashboard() {
 
     try {
       const response = await fetch(
-        `${API}/patient-history/${patient._id}`,
+        apiUrl(`patient-history/${patient._id}`),
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -117,7 +116,7 @@ export default function DoctorDashboard() {
 
     try {
       const response = await fetch(
-        `${API}/patient-history/${selected._id}`,
+        apiUrl(`patient-history/${selected._id}`),
         {
           method: "POST",
           headers: {

@@ -4,6 +4,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { apiUrl } from "@/lib/api";
 
 export default function Login() {
   const router = useRouter();
@@ -74,18 +75,7 @@ export default function Login() {
   setLoading(true);
 
   try {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
-    if (!API_URL) {
-      throw new Error("API URL is not configured");
-    }
-
-    const API_BASE_URL = API_URL.replace(/\/+$/, "");
-    const API_ROOT = /\/api$/i.test(API_BASE_URL)
-      ? API_BASE_URL
-      : `${API_BASE_URL}/api`;
-
-    const response = await fetch(`${API_ROOT}/auth/login`, {
+    const response = await fetch(apiUrl("auth/login"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

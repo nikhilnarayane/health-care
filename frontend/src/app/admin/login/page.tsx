@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -19,17 +20,7 @@ export default function AdminLogin() {
       setLoading(true);
       setMessage("");
 
-      const API_URL = process.env.NEXT_PUBLIC_API_URL;
-      if (!API_URL) {
-        throw new Error("API URL is not configured");
-      }
-
-      const API_BASE_URL = API_URL.replace(/\/+$/, "");
-      const API_ROOT = /\/api$/i.test(API_BASE_URL)
-        ? API_BASE_URL
-        : `${API_BASE_URL}/api`;
-
-      const response = await fetch(`${API_ROOT}/auth/login`, {
+      const response = await fetch(apiUrl("auth/login"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

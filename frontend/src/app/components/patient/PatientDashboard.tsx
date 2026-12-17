@@ -2,8 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const API = process.env.NEXT_PUBLIC_API_URL;
+import { apiUrl } from "@/lib/api";
 
 type User = {
   _id?: string;
@@ -44,7 +43,7 @@ export default function PatientDashboard() {
       : null;
 
   async function loadProfile() {
-    const response = await fetch(`${API}/auth/me`, {
+    const response = await fetch(apiUrl("auth/me"), {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -63,8 +62,8 @@ export default function PatientDashboard() {
   async function loadHistory(patientId?: string) {
     const endpoint =
       patientId
-        ? `${API}/patient-history/${patientId}`
-        : `${API}/patient-history/my-history`;
+        ? apiUrl(`patient-history/${patientId}`)
+        : apiUrl("patient-history/my-history");
 
     const response = await fetch(endpoint, {
       headers: {
@@ -93,7 +92,7 @@ export default function PatientDashboard() {
 
         if (profile.role === "doctor") {
           const response = await fetch(
-            `${API}/patient-history/patients`,
+            apiUrl("patient-history/patients"),
             {
               headers: {
                 Authorization: `Bearer ${token}`,
@@ -147,7 +146,7 @@ export default function PatientDashboard() {
 
     try {
       const response = await fetch(
-        `${API}/patient-history/${selectedPatient}`,
+        apiUrl(`patient-history/${selectedPatient}`),
         {
           method: "POST",
           headers: {

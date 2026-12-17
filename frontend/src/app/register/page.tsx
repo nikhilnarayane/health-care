@@ -4,6 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { apiUrl } from "@/lib/api";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -63,8 +64,8 @@ export default function RegisterPage() {
 
       const endpoint =
         role === "doctor"
-          ? "/doctors/register"
-          : "/auth/register";
+          ? "doctors/register"
+          : "auth/register";
 
       const payload =
         role === "doctor"
@@ -78,7 +79,7 @@ export default function RegisterPage() {
             };
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}${endpoint}`,
+        apiUrl(endpoint),
         {
           method: "POST",
           headers: {
