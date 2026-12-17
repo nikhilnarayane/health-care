@@ -1,18 +1,19 @@
-# **/node_modules/
-# **/.next/
-# **/.env
-# **/.env.*
-# !**/.env.example
-# frontend/out/
-# coverage/
-# *.log
+# Dependencies
+**/node_modules/
 
+# Next.js
+**/.next/
+frontend/out/
 
-node_modules/
-.next/
-.env
-.env.local
-.env.production
-dist/
-build/
-coverage/
+# Environment files
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build and test output
+**/dist/
+**/build/
+**/coverage/
+
+# Logs
+*.log
