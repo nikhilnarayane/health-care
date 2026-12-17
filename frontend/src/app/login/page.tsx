@@ -80,7 +80,7 @@ export default function Login() {
       throw new Error("API URL is not configured");
     }
 
-    const response = await fetch(`${API_URL}/auth/login`, {
+    const response = await fetch(`${API_URL.replace(/\/+$/, "")}/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

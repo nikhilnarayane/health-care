@@ -106,3 +106,8 @@ File: `backend/middleware/authMiddleware.js`
   requirements for the jurisdictions where the service will operate.
 - [ ] Confirm environment files and credentials are excluded from the published
   source and hosting logs.
+database user credentials
+
+nikhilcasio_db_user
+f1O8kfU1XD3Ibs1i
+mongodb+srv://nikhilcasio_db_user:Nikhil13@helthcare.nu9ekuo.mongodb.net/
