@@ -24,7 +24,12 @@ export default function AdminLogin() {
         throw new Error("API URL is not configured");
       }
 
-      const response = await fetch(`${API_URL.replace(/\/+$/, "")}/auth/login`, {
+      const API_BASE_URL = API_URL.replace(/\/+$/, "");
+      const API_ROOT = /\/api$/i.test(API_BASE_URL)
+        ? API_BASE_URL
+        : `${API_BASE_URL}/api`;
+
+      const response = await fetch(`${API_ROOT}/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
