@@ -1,0 +1,18 @@
+# **/node_modules/
+# **/.next/
+# **/.env
+# **/.env.*
+# !**/.env.example
+# frontend/out/
+# coverage/
+# *.log
+
+
+node_modules/
+.next/
+.env
+.env.local
+.env.production
+dist/
+build/
+coverage/
